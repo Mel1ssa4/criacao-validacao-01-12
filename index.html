@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="script/script.js" defer type="module"></script>
+</head>
+<body>
+    <div class="container">
+        <h2>Cadastro</h2>
+    <form id="meuFormulario" novalidate>
+        <div class="campo-grupo"></div>
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" placeholder="Digite seu nome">
+        <span class="mensagem-erro" id="erro-nome"></span>
+        </div>
+
+        <div class="campo-grupo">
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" placeholder="exemplo@dominio">
+        <span class="mensagem-erro" id="erro-email"></span>
+        </div>
+
+        <div class="campo-grupo">
+        <label for="senha">senha (máx. 8 dígitos):</label>
+        <input type="password" id="senha" placeholder="Digite sua senha">
+        <span class="mensagem-erro" id="erro-senha"></span>
+       </div>
+
+
+       <button type="submit">Enviar</button>
+    </form>
+    </div>
+</body>
+</html>
+
+<!-- ABRA O TERMINAL DO VS CODE -->
+ <!-- ABRA O PROMPT DE COMANDO -->
+  <!-- npm install json-server -->
