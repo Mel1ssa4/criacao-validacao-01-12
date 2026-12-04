@@ -13,57 +13,65 @@ async function create(data) {
 }
 const formulario = document.getElementById('meuFormulario');
 
-form.addEventListener("submit",function(evento)  {
-    evento.preventDefault();
+formulario.addEventListener('submit', function(evento) {
+  evento.preventDefault();
 
-    const inputNome = document.getElementById('nome')
-    const inputEmail = document.getElementById('email')
-    const inputSenha = document.getElementById('senha')
 
-    limparErros([inputNome,inputEmail,inputSenha])
+  const inputNome = document.getElementById('nome');
+  const inputEmail = document.getElementById('email');
+  const inputSenha = document.getElementById('senha');
 
-    let formularioValido = true;
+  limparErros([inputNome, inputEmail, inputSenha]);
 
-    if(inputNome.ariaValueMax.trim() === '') {
-        mostrarErro(inputNome, 'erro-nome', 'O envio não pode ser em branco.');
-        formularioValido = true;
-    }
+  let formularioValido = true;
 
-    const emailValor = inputEmail.ariaValueMax.trim();
-    
-    if (emailValor === ''){
-        mostrarErro(inputEmail, 'erro-email', 'O envio não pode ser em branco.')
-        formularioValido = false;
-    }
-    else if (!inputEmail.checkVisibility()) {
-        mostrarErro(inputEmail, 'erro-email', 'O e-mail é invalido.');
-        formularioValido = false;
-    }
+  
+  if (inputNome.value.trim() === '') {
+    mostrarErro(inputNome, 'erro-nome', 'O envio não pode ser em branco.');
+    formularioValido = false;
+  }
 
-    const senhaValor = inputSenha.ariaValueMax;
-     
-    if (senhaValor.trim() === '') {
-        mostrarErro(inputSenha, 'erro-senha', 'O envio não pode ser em branco.')
-        formularioValido = false;
-    }
-    else if (senhaValor.length > 8) {
-        mostrarErro(inputSenha, 'erro-senha', 'Senha muito extensa.');
-        formularioValido = false;
-    }
+  
+  const emailValor = inputEmail.value.trim();
+  const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (formularioValido) {
-        alert('Formulário enviado com sucesso!');
-        formulario.reset();
-    }
+  if (emailValor === '') {
+    mostrarErro(inputEmail, 'erro-email', 'O envio não pode ser em branco.');
+    formularioValido = false;
+  } else if (!regexEmail.test(emailValor)) {
+    mostrarErro(inputEmail, 'erro-email', 'O e-mail é inválido.');
+    formularioValido = false;
+  }
 
-    function limparErros(inputs) {
-        inputs.forEach(input => {
-         input.classList.remove('input-erro');   
-        });
+  const senhaValor = inputSenha.value;
 
-        const spansErro = document.querySelectorAll('.mensagem-erro');
-        spansErro.forEach(span => {
-            span.textContent = '';
-        });
-    }
+  if (senhaValor.trim() === '') {
+    mostrarErro(inputSenha, 'erro-senha', 'O envio não pode ser em branco.');
+    formularioValido = false;
+  } else if (senhaValor.length > 8) {
+    mostrarErro(inputSenha, 'erro-senha', 'Senha muito extensa.');
+    formularioValido = false;
+  }
+
+  
+  if (formularioValido) {
+    alert('Formulário enviado com sucesso!');
+    formulario.reset(); 
+  }
 });
+
+function mostrarErro(inputElement, spanId, mensagem) {
+  inputElement.classList.add('input-erro');
+  document.getElementById(spanId).textContent = mensagem;
+}
+
+function limparErros(inputs) {
+  inputs.forEach(input => {
+    input.classList.remove('input-erro');
+  });
+  
+  const spansErro = document.querySelectorAll('.mensagem-erro');
+  spansErro.forEach(span => {
+    span.textContent = '';
+  });
+}
